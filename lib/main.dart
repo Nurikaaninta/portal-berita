@@ -28,6 +28,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Definisi Warna Netral: BlueGrey
+    const Color primaryNeutral = Color(0xFF455A64); // BlueGrey 700 (Warna Utama)
+    const Color secondaryNeutral = Color(0xFF90A4AE); // BlueGrey 300 (Warna Sekunder)
+    const Color inputFillColor = Color(0xFFF5F5F5); // Grey 100 (Latar belakang input)
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
@@ -39,31 +44,48 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF2196F3),
+            seedColor: primaryNeutral, 
             brightness: Brightness.light,
+            primary: primaryNeutral,
+            secondary: secondaryNeutral,
           ),
           textTheme: GoogleFonts.interTextTheme(),
           useMaterial3: true,
           appBarTheme: const AppBarTheme(
             centerTitle: true,
             elevation: 0,
+            backgroundColor: primaryNeutral, 
+            foregroundColor: Colors.white, 
           ),
-          // DIPERBAIKI: Gunakan CardThemeData bukan CardTheme
-          cardTheme: CardThemeData(
+          // PERBAIKAN FINAL: Menggunakan CardThemeData (SESUAI DENGAN ERROR LOG ANDA)
+          cardTheme: CardThemeData( 
             elevation: 2,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
+            // Catatan: CardThemeData tidak memiliki properti surfaceTintColor
           ),
           inputDecorationTheme: InputDecorationTheme(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: secondaryNeutral),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: secondaryNeutral),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: primaryNeutral, width: 2),
             ),
             filled: true,
-            fillColor: Colors.grey[50],
+            fillColor: inputFillColor,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ElevatedButton.styleFrom(
+              backgroundColor: primaryNeutral, 
+              foregroundColor: Colors.white, 
               padding: const EdgeInsets.symmetric(
                 horizontal: 24,
                 vertical: 12,
